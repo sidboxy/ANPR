@@ -1,0 +1,5 @@
+split,accept,review,total
+test,215,0,215
+train,843,233,1076
+val,210,0,210
+total,1268,233,1501

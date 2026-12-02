@@ -1,0 +1,51 @@
+# ---------------------------------------------------------------------------------------------
+# Large, regenerable or third-party artefacts stay out of git. How to obtain or rebuild each one
+# is documented in docs/02-getting-started.md.
+# ---------------------------------------------------------------------------------------------
+
+# Data: raw sources (third-party, licences unverified) and every derived dataset.
+# Human decisions (review labels, label corrections, video ground truth) ARE tracked: they are
+# the project's own annotations and every pipeline step re-applies them.
+data/*
+!data/review/
+data/review/**
+!data/review/
+!data/review/*.csv
+!data/review/*.json
+!data/review/video_gt/
+!data/review/video_gt/*/
+!data/review/video_gt/*/*.csv
+!data/review/video_gt/*/*.json
+
+# Weights and checkpoints (pretrained downloads, fine-tuned models, TensorRT engines)
+weights/
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.trt
+*.engine
+
+# Training runs: keep metrics, configs, logs and plots; checkpoints are excluded above
+runs/**/events.out.tfevents.*
+
+# Evaluation and video outputs: keep summaries and tables, drop bulky artefacts
+reports/viewer/
+reports/**/detections_*.json
+results/**/*.mp4
+results/**/*_samples/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

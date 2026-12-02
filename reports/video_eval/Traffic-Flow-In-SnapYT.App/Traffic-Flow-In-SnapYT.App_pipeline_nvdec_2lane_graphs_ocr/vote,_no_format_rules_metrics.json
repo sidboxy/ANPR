@@ -1,0 +1,56 @@
+{
+  "region": null,
+  "valid_only": false,
+  "vehicles": {
+    "plate": 31,
+    "partial": 5,
+    "unreadable": 24,
+    "no_vehicle": 1
+  },
+  "readable_vehicles": 31,
+  "accuracy": 0.5161,
+  "capture_rate": 1.0,
+  "precision": 0.381,
+  "mean_cer": 0.1244,
+  "reports": 42,
+  "report_outcomes": {
+    "wrong_text": 16,
+    "correct": 16,
+    "on_partial_vehicle": 5,
+    "on_unreadable_vehicle": 5
+  },
+  "per_vehicle_method_accuracy": {
+    "random_single_frame": 0.3871,
+    "most_confident_frame": 0.5161,
+    "vote": 0.5161
+  },
+  "single_frame_exact": 0.4153,
+  "single_frame_by_plate_width": {
+    "0-80px": {
+      "reads": 66,
+      "exact": 0.0
+    },
+    "80-120px": {
+      "reads": 344,
+      "exact": 0.064
+    },
+    "120-160px": {
+      "reads": 1523,
+      "exact": 0.2364
+    },
+    "160-200px": {
+      "reads": 3169,
+      "exact": 0.52
+    },
+    "200-maxpx": {
+      "reads": 1134,
+      "exact": 0.4938
+    }
+  },
+  "tracking": {
+    "tracks_mapped": 65,
+    "tracks_per_readable_vehicle": 1.129,
+    "fragmented_vehicles": 4,
+    "id_switch_tracks": []
+  }
+}

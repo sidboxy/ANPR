@@ -1,0 +1,33 @@
+initialised from weights\pretrained\svtrv2_tiny_u14m_en.pth: {'loaded': 180, 'skipped': 29}
+svtrv2: 5.11 M params | train 1170 {'np1': 1170} | val 240
+epoch   1 loss 0.695 np1  65.2% macro  65.2% np1  63.7%  13s  *best
+epoch   2 loss 0.401 np1  71.1% macro  71.1% np1  72.1%  8s  *best
+epoch   3 loss 0.290 np1  71.4% macro  71.4% np1  72.5%  9s  *best
+epoch   4 loss 0.200 np1  73.4% macro  73.4% np1  72.9%  9s  *best
+epoch   5 loss 0.190 np1  74.1% macro  74.1% np1  74.2%  7s  *best
+epoch   6 loss 0.174 np1  77.0% macro  77.0% np1  75.8%  7s  *best
+epoch   7 loss 0.156 np1  74.6% macro  74.6% np1  74.6%  8s
+epoch   8 loss 0.150 np1  76.4% macro  76.4% np1  75.8%  8s
+epoch   9 loss 0.127 np1  75.5% macro  75.5% np1  76.7%  9s
+epoch  10 loss 0.111 np1  75.8% macro  75.8% np1  75.4%  7s
+epoch  11 loss 0.117 np1  75.5% macro  75.5% np1  76.2%  7s
+epoch  12 loss 0.107 np1  76.9% macro  76.9% np1  78.3%  8s
+epoch  13 loss 0.104 np1  76.4% macro  76.4% np1  77.5%  8s
+epoch  14 loss 0.102 np1  76.9% macro  76.9% np1  77.9%  7s
+epoch  15 loss 0.100 np1  76.5% macro  76.5% np1  76.2%  8s
+epoch  16 loss 0.088 np1  76.9% macro  76.9% np1  77.1%  8s
+epoch  17 loss 0.102 np1  77.3% macro  77.3% np1  77.5%  8s  *best
+epoch  18 loss 0.095 np1  77.8% macro  77.8% np1  77.5%  9s  *best
+epoch  19 loss 0.076 np1  76.8% macro  76.8% np1  76.2%  7s
+epoch  20 loss 0.092 np1  78.8% macro  78.8% np1  77.9%  8s  *best
+epoch  21 loss 0.082 np1  78.9% macro  78.9% np1  78.3%  7s  *best
+epoch  22 loss 0.082 np1  78.7% macro  78.7% np1  79.2%  7s
+epoch  23 loss 0.106 np1  78.7% macro  78.7% np1  79.2%  7s
+epoch  24 loss 0.106 np1  78.1% macro  78.1% np1  78.8%  8s
+epoch  25 loss 0.067 np1  78.2% macro  78.2% np1  78.8%  7s
+epoch  26 loss 0.085 np1  77.9% macro  77.9% np1  77.9%  7s
+epoch  27 loss 0.085 np1  78.2% macro  78.2% np1  78.8%  8s
+epoch  28 loss 0.086 np1  78.1% macro  78.1% np1  78.3%  8s
+epoch  29 loss 0.073 np1  78.1% macro  78.1% np1  78.3%  7s
+epoch  30 loss 0.085 np1  78.1% macro  78.1% np1  78.3%  8s
+best val macro plate-averaged exact 78.9% -> runs\ocr\svtrv2_t_np1_only\best.pt

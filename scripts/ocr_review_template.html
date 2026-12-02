@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plate text review</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --ink:#1d2330; --muted:#6b7280; --line:#e3e6eb;
+          --ok:#1f8a4c; --warn:#b45309; --bad:#c0362c; --accent:#2557d6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, Segoe UI, sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:5; background:var(--card); border-bottom:1px solid var(--line);
+           padding:10px 18px; display:flex; gap:18px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:16px; margin:0 8px 0 0; }
+  .tabs button { border:1px solid var(--line); background:var(--bg); padding:6px 12px; border-radius:6px;
+                 cursor:pointer; font:inherit; }
+  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .stat { color:var(--muted); }
+  .stat b { color:var(--ink); }
+  #download { margin-left:auto; background:var(--ok); color:#fff; border:0; padding:8px 14px;
+              border-radius:6px; font:inherit; cursor:pointer; }
+  .help { color:var(--muted); padding:8px 18px; font-size:13px; }
+  kbd { border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 4px;
+        background:var(--card); font-size:12px; }
+  main { padding:4px 18px 60px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:10px 12px;
+          margin:8px 0; display:flex; gap:14px; align-items:flex-start; }
+  .card.done { opacity:.45; }
+  .card.done.unreadable { border-color:var(--bad); }
+  .card:focus-within { border-color:var(--accent); box-shadow:0 0 0 2px #2557d633; opacity:1; }
+  .left { width:230px; flex:none; }
+  .left input { width:100%; font:600 18px/1.2 ui-monospace, Consolas, monospace; letter-spacing:1px;
+                padding:6px 8px; border:1px solid var(--line); border-radius:6px; }
+  .meta { color:var(--muted); font-size:12px; margin-top:4px; }
+  .meta .warn { color:var(--warn); font-weight:600; }
+  .thumbs { display:flex; flex-wrap:wrap; gap:6px; }
+  .thumb { position:relative; overflow:hidden; border-radius:3px; outline:1px solid var(--line);
+           cursor:pointer; background:#ddd; }
+  .thumb img { position:absolute; max-width:none; }
+  .thumb.moved { outline:3px solid var(--bad); opacity:.35; }
+  .ctx { height:90px; border-radius:4px; outline:1px solid var(--line); }
+  .empty { color:var(--muted); padding:30px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Plate text review</h1>
+  <div class="tabs">
+    <button data-tab="check" class="on">Groups to check</button>
+    <button data-tab="auto">Auto-accepted</button>
+    <button data-tab="hard">Hard crops</button>
+  </div>
+  <span class="stat" id="stat"></span>
+  <button id="download">Download labels</button>
+</header>
+<div class="help" id="help"></div>
+<main id="main"></main>
+<script>
+const DATA = /*__DATA__*/null;
+const KEY = "ocrReview_v1";
+const VN = /^\d{2}[A-Z]{1,2}\d?\d{4,5}$/;
+const S = Object.assign({groups:{}, moved:{}, singles:{}}, JSON.parse(localStorage.getItem(KEY) || "{}"));
+const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+const norm = t => t.toUpperCase().replace(/[^A-Z0-9]/g, "");
+let tab = "check";
+
+const HELP = {
+  check: "Each card is one plate string with every crop that reads it. Fix the text if needed (<kbd>Ctrl</kbd>+<kbd>Enter</kbd> = use the <i>close to known</i> plate), <kbd>Enter</kbd> = confirm group, <kbd>Shift</kbd>+<kbd>Enter</kbd> = unreadable. Click a crop showing a <b>different</b> plate to move it to Hard crops. Rule: if any character is hidden or illegible, the crop is unreadable.",
+  auto: "Accepted automatically (the same valid string read confidently on 2+ crops). Scan each card, click any crop that shows a different plate or is unreadable, then <kbd>Enter</kbd> to mark the card human-checked (needed for the test set).",
+  hard: "Pre-filled with the nearest known plate. Fix if needed (autocomplete lists known plates), <kbd>Enter</kbd> = save, <kbd>Shift</kbd>+<kbd>Enter</kbd> = unreadable (any character hidden by the barrier or too blurred), <kbd>Tab</kbd> = skip (left out of the dataset).",
+};
+
+const datalist = document.createElement("datalist");
+datalist.id = "known";
+document.body.appendChild(datalist);
+const known = new Set();
+function addKnown(t) {
+  if (!t || known.has(t)) return;
+  known.add(t);
+  const o = document.createElement("option");
+  o.value = t;
+  datalist.appendChild(o);
+}
+DATA.known.forEach(addKnown);
+Object.values(S.groups).forEach(g => addKnown(g.text));
+
+function thumb(c, h) {
+  const [x1, y1, x2, y2] = c.box, w = x2 - x1, bh = y2 - y1;
+  const px = 0.06 * w, py = 0.1 * bh, s = h / (bh + 2 * py);
+  const d = document.createElement("div");
+  d.className = "thumb";
+  d.style.width = Math.round((w + 2 * px) * s) + "px";
+  d.style.height = h + "px";
+  d.title = `${c.id}  read: ${c.read}  conf ${c.conf}`;
+  const img = new Image();
+  img.loading = "lazy";
+  img.onload = () => { img.style.width = img.naturalWidth * s + "px"; };
+  img.style.left = -(x1 - px) * s + "px";
+  img.style.top = -(y1 - py) * s + "px";
+  img.src = c.src;
+  d.appendChild(img);
+  return d;
+}
+
+function nextInput(from) {
+  const inputs = [...document.querySelectorAll("#main input")];
+  const i = inputs.indexOf(from);
+  const next = inputs.slice(i + 1).find(x => !x.closest(".card").classList.contains("done")) || inputs[i + 1];
+  if (next) { next.focus(); next.select(); next.closest(".card").scrollIntoView({block: "center"}); }
+}
+
+function metaText(text) {
+  return VN.test(norm(text)) ? "" : ' <span class="warn">not a VN plate format</span>';
+}
+
+function groupCard(g) {
+  const st = S.groups[g.text];
+  const card = document.createElement("div");
+  card.className = "card" + (st ? " done" : "") + (st && st.status === "unreadable" ? " unreadable" : "");
+  const left = document.createElement("div");
+  left.className = "left";
+  const input = document.createElement("input");
+  input.value = st && st.text ? st.text : g.text;
+  input.setAttribute("list", "known");
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  const near = g.near ? ` &middot; close to known <a href="#" class="near">${g.near}</a>` : "";
+  const upd = () => {
+    const st = S.groups[g.text];
+    const saved = st ? ` &middot; <b>saved: ${st.status === "unreadable" ? "unreadable" : st.text}</b>` : "";
+    meta.innerHTML = `${g.crops.length} crop(s)` + near + metaText(input.value) + saved;
+    const a = meta.querySelector(".near");
+    if (a) a.onclick = e => { e.preventDefault(); input.value = g.near; upd(); input.focus(); };
+  };
+  upd();
+  input.oninput = upd;
+  input.onkeydown = e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (e.ctrlKey && g.near) input.value = g.near;
+    S.groups[g.text] = e.shiftKey ? {status: "unreadable", text: ""} : {status: "ok", text: norm(input.value)};
+    addKnown(S.groups[g.text].text);
+    save();
+    upd();
+    card.className = "card done" + (e.shiftKey ? " unreadable" : "");
+    stats();
+    nextInput(input);
+  };
+  left.append(input, meta);
+  const thumbs = document.createElement("div");
+  thumbs.className = "thumbs";
+  for (const c of g.crops) {
+    const t = thumb(c, 38);
+    if (S.moved[c.id]) t.classList.add("moved");
+    t.onclick = () => {
+      if (S.moved[c.id]) delete S.moved[c.id]; else S.moved[c.id] = g.text;
+      t.classList.toggle("moved");
+      save(); stats();
+    };
+    thumbs.appendChild(t);
+  }
+  card.append(left, thumbs);
+  return card;
+}
+
+function singleCard(c) {
+  const st = S.singles[c.id];
+  const card = document.createElement("div");
+  card.className = "card" + (st ? " done" : "") + (st && st.decision === "unreadable" ? " unreadable" : "");
+  const left = document.createElement("div");
+  left.className = "left";
+  const input = document.createElement("input");
+  input.value = st ? st.text : (c.proposal || "");
+  input.setAttribute("list", "known");
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  const upd = () => {
+    const st = S.singles[c.id];
+    const saved = st ? ` &middot; <b>saved: ${st.decision === "unreadable" ? "unreadable" : st.text}</b>` : "";
+    meta.innerHTML = `OCR read: ${c.read || "(nothing)"}` + metaText(input.value) + saved;
+  };
+  upd();
+  input.oninput = upd;
+  input.onkeydown = e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const text = norm(input.value);
+    if (!e.shiftKey && !text) return;
+    S.singles[c.id] = e.shiftKey ? {decision: "unreadable", text: ""} : {decision: "ok", text};
+    save();
+    upd();
+    card.className = "card done" + (e.shiftKey ? " unreadable" : "");
+    stats();
+    nextInput(input);
+  };
+  left.append(input, meta);
+  const ctx = new Image();
+  ctx.loading = "lazy";
+  ctx.className = "ctx";
+  ctx.src = c.src;
+  card.append(left, thumb(c, 70), ctx);
+  return card;
+}
+
+function hardList() {
+  const byId = {};
+  for (const g of DATA.groups) for (const c of g.crops) byId[c.id] = c;
+  const moved = Object.keys(S.moved).map(id => Object.assign({proposal: ""}, byId[id]));
+  return moved.concat(DATA.singles);
+}
+
+function render() {
+  const main = document.getElementById("main");
+  main.innerHTML = "";
+  document.getElementById("help").innerHTML = HELP[tab];
+  const items = tab === "hard" ? hardList().map(singleCard)
+    : DATA.groups.filter(g => g.auto === (tab === "auto")).map(groupCard);
+  if (!items.length) main.innerHTML = '<div class="empty">Nothing here.</div>';
+  items.forEach(x => main.appendChild(x));
+  const first = [...main.querySelectorAll(".card:not(.done) input")][0];
+  if (first) first.focus();
+  stats();
+}
+
+function stats() {
+  const check = DATA.groups.filter(g => !g.auto);
+  const done = check.filter(g => S.groups[g.text]).length;
+  const hard = hardList();
+  const hd = hard.filter(c => S.singles[c.id]).length;
+  document.getElementById("stat").innerHTML =
+    `groups checked <b>${done}/${check.length}</b> &nbsp; hard crops decided <b>${hd}/${hard.length}</b>`;
+}
+
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b));
+  tab = b.dataset.tab;
+  render();
+});
+
+document.getElementById("download").onclick = () => {
+  const rows = [["crop_id", "text", "decision"]];
+  for (const g of DATA.groups) {
+    const st = S.groups[g.text];
+    for (const c of g.crops) {
+      if (S.moved[c.id]) continue;
+      if (st) rows.push([c.id, st.text, st.status === "unreadable" ? "unreadable" : "confirmed"]);
+      else rows.push([c.id, g.auto ? g.text : "", g.auto ? "auto" : "pending"]);
+    }
+  }
+  for (const c of hardList()) {
+    const st = S.singles[c.id];
+    rows.push([c.id, st ? st.text : "", st ? (st.decision === "ok" ? "confirmed" : "unreadable") : "skipped"]);
+  }
+  const blob = new Blob([rows.map(r => r.join(",")).join("\n") + "\n"], {type: "text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ocr_review_labels.csv";
+  a.click();
+};
+
+render();
+</script>
+</body>
+</html>

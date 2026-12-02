@@ -1,0 +1,8 @@
+class,train,val,test,total
+car,1852,396,424,2672
+two_wheeler,100,30,22,152
+bus,30,7,3,40
+truck,200,42,42,284
+plate,1180,253,252,1685
+total,3362,728,743,4833
+images,1180,253,252,1685

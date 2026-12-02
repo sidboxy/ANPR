@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anpr"
+version = "0.1.0"
+description = "Automatic Number Plate Recognition: multi-vehicle detection, plate detection and OCR."
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.23",
+    "opencv-python>=4.7",
+    "pandas>=1.5",
+    "pyyaml>=6.0",
+    "tqdm>=4.60",
+    "ultralytics>=8.3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.5"]
+# Detector training/evaluation (Python >= 3.10, torch >= 2.2): RF-DETR + COCO evaluation.
+train = ["rfdetr[train]>=1.12", "pycocotools>=2.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 99
+target-version = "py39"
+src = ["src", "scripts", "tests"]
+# Vendored third-party code is kept byte-identical to upstream (see its LICENSE).
+extend-exclude = ["src/anpr/recognition/third_party"]
+
+[tool.ruff.lint]
+# pycodestyle (PEP 8), pyflakes, isort, pep8-naming, docstrings, bugbear, pyupgrade
+select = ["E", "W", "F", "I", "N", "D", "B", "UP"]
+# typing.Optional/Tuple kept for Python 3.9 runtime compatibility of type aliases.
+ignore = ["D105", "D107", "UP006", "UP007", "UP035", "UP045"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]

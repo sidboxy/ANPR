@@ -1,0 +1,6 @@
+split,accept,review,reject,total
+excluded,0,0,11,11
+test,206,46,0,252
+train,878,302,0,1180
+val,191,62,0,253
+total,1275,410,11,1696

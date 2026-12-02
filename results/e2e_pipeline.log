@@ -1,0 +1,44 @@
+[INFO ][01:08:18] B-frame reorder delay: 1500 ticks (negative initial DTS for MP4 edit list)
+RF-DETR-S TensorRT FP16 x2 (2-lane GPU pipeline): Traffic-Flow-In-SnapYT.App.mp4 -> results\Traffic-Flow-In-SnapYT.App\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs.mp4
+{
+  "model": "RF-DETR-S TensorRT FP16 x2 (2-lane GPU pipeline)",
+  "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+  "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs.mp4",
+  "frames": 3600,
+  "input_size": [
+    3840,
+    2160
+  ],
+  "output_size": [
+    1920,
+    1080
+  ],
+  "fps_source": 60.0,
+  "latency_ms_mean": 101.3,
+  "latency_ms_p95": 134.6,
+  "detections_per_frame": {
+    "car": 3.935,
+    "plate": 1.958
+  },
+  "frames_with_detection": {
+    "car": 1.0,
+    "plate": 0.951
+  },
+  "sample_frames": [
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_00001.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_00720.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_01440.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_02160.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_02880.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_03600.jpg"
+  ],
+  "wall_fps": 19.6,
+  "gpu_util_mean": 98.4,
+  "pipeline": "nvdec + 2 lane(s) + CUDA graphs + nvenc encoder process",
+  "stage_ms": {
+    "decode_per_frame": 26.23,
+    "encoder_per_frame": 5.68,
+    "wall_per_frame": 51.03
+  }
+}
+Summary: results\Traffic-Flow-In-SnapYT.App\summary.md

@@ -1,0 +1,7 @@
+owner_class,accept,review,reject,total
+car,1230,315,0,1545
+two_wheeler,23,7,0,30
+bus,2,6,0,8
+truck,20,82,0,102
+none,0,0,11,11
+total,1275,410,11,1696

@@ -1,0 +1,299 @@
+[
+  {
+    "model": "YOLO (yolo11s)",
+    "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+    "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s.mp4",
+    "frames": 3600,
+    "input_size": [
+      3840,
+      2160
+    ],
+    "output_size": [
+      1920,
+      1080
+    ],
+    "fps_source": 60.0,
+    "latency_ms_mean": 32.29,
+    "latency_ms_p95": 38.11,
+    "detections_per_frame": {
+      "car": 1.758,
+      "plate": 0.615
+    },
+    "frames_with_detection": {
+      "car": 0.998,
+      "plate": 0.509
+    },
+    "sample_frames": [
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_00001.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_00720.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_01440.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_02160.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_02880.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_03600.jpg"
+    ]
+  },
+  {
+    "model": "RF-DETR-S (small)",
+    "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+    "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small.mp4",
+    "frames": 3600,
+    "input_size": [
+      3840,
+      2160
+    ],
+    "output_size": [
+      1920,
+      1080
+    ],
+    "fps_source": 60.0,
+    "latency_ms_mean": 57.75,
+    "latency_ms_p95": 68.45,
+    "detections_per_frame": {
+      "car": 3.959,
+      "plate": 0.051
+    },
+    "frames_with_detection": {
+      "car": 1.0,
+      "plate": 0.051
+    },
+    "sample_frames": [
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_00001.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_00720.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_01440.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_02160.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_02880.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_03600.jpg"
+    ]
+  },
+  {
+    "model": "yolo11s -> YOLO (yolo11s)",
+    "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+    "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_yolo11s.mp4",
+    "frames": 1800,
+    "input_size": [
+      3840,
+      2160
+    ],
+    "output_size": [
+      1920,
+      1080
+    ],
+    "fps_source": 60.0,
+    "latency_ms_mean": 280.0,
+    "latency_ms_p95": 467.1,
+    "detections_per_frame": {
+      "car": 20.935,
+      "plate": 2.247
+    },
+    "frames_with_detection": {
+      "car": 1.0,
+      "plate": 0.935
+    },
+    "sample_frames": [
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_yolo11s_samples\\frame_00001.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_yolo11s_samples\\frame_00719.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_yolo11s_samples\\frame_01439.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_yolo11s_samples\\frame_02159.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_yolo11s_samples\\frame_02879.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_yolo11s_samples\\frame_03599.jpg"
+    ]
+  },
+  {
+    "model": "yolo11s -> RF-DETR-S (small)",
+    "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+    "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_rfdetr_small.mp4",
+    "frames": 1800,
+    "input_size": [
+      3840,
+      2160
+    ],
+    "output_size": [
+      1920,
+      1080
+    ],
+    "fps_source": 60.0,
+    "latency_ms_mean": 504.37,
+    "latency_ms_p95": 709.44,
+    "detections_per_frame": {
+      "car": 20.935,
+      "plate": 2.781
+    },
+    "frames_with_detection": {
+      "car": 1.0,
+      "plate": 0.961
+    },
+    "sample_frames": [
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_rfdetr_small_samples\\frame_00001.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_rfdetr_small_samples\\frame_00719.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_rfdetr_small_samples\\frame_01439.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_rfdetr_small_samples\\frame_02159.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_rfdetr_small_samples\\frame_02879.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_rfdetr_small_samples\\frame_03599.jpg"
+    ]
+  },
+  {
+    "model": "RF-DETR-S (small) -> RF-DETR-S (small)",
+    "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+    "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small.mp4",
+    "frames": 1800,
+    "input_size": [
+      3840,
+      2160
+    ],
+    "output_size": [
+      1920,
+      1080
+    ],
+    "fps_source": 60.0,
+    "latency_ms_mean": 292.71,
+    "latency_ms_p95": 467.1,
+    "detections_per_frame": {
+      "car": 3.948,
+      "plate": 1.95
+    },
+    "frames_with_detection": {
+      "car": 1.0,
+      "plate": 0.948
+    },
+    "sample_frames": [
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_samples\\frame_00001.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_samples\\frame_00719.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_samples\\frame_01439.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_samples\\frame_02159.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_samples\\frame_02879.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_samples\\frame_03599.jpg"
+    ]
+  },
+  {
+    "model": "RF-DETR-S TensorRT FP16 -> RF-DETR-S TensorRT FP16",
+    "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+    "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16.mp4",
+    "frames": 3600,
+    "input_size": [
+      3840,
+      2160
+    ],
+    "output_size": [
+      1920,
+      1080
+    ],
+    "fps_source": 60.0,
+    "latency_ms_mean": 75.44,
+    "latency_ms_p95": 124.01,
+    "detections_per_frame": {
+      "car": 3.947,
+      "plate": 1.948
+    },
+    "frames_with_detection": {
+      "car": 1.0,
+      "plate": 0.947
+    },
+    "sample_frames": [
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_00001.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_00720.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_01440.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_02160.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_02880.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_03600.jpg"
+    ],
+    "wall_fps": 7.38,
+    "gpu_util_mean": null,
+    "pipeline": "sequential",
+    "stage_ms": {}
+  },
+  {
+    "model": "RF-DETR-S TensorRT FP16 x2 (2-lane GPU pipeline)",
+    "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+    "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs.mp4",
+    "frames": 3600,
+    "input_size": [
+      3840,
+      2160
+    ],
+    "output_size": [
+      1920,
+      1080
+    ],
+    "fps_source": 60.0,
+    "latency_ms_mean": 101.3,
+    "latency_ms_p95": 134.6,
+    "detections_per_frame": {
+      "car": 3.935,
+      "plate": 1.958
+    },
+    "frames_with_detection": {
+      "car": 1.0,
+      "plate": 0.951
+    },
+    "sample_frames": [
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_00001.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_00720.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_01440.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_02160.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_02880.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_samples\\frame_03600.jpg"
+    ],
+    "wall_fps": 19.6,
+    "gpu_util_mean": 98.4,
+    "pipeline": "nvdec + 2 lane(s) + CUDA graphs + nvenc encoder process",
+    "stage_ms": {
+      "decode_per_frame": 26.23,
+      "encoder_per_frame": 5.68,
+      "wall_per_frame": 51.03
+    }
+  },
+  {
+    "model": "RF-DETR-S x2 + SVTRv2-T OCR TensorRT FP16 (2-lane GPU pipeline)",
+    "video": "data\\raw\\videos\\Traffic-Flow-In-SnapYT.App.mp4",
+    "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr.mp4",
+    "frames": 3600,
+    "input_size": [
+      3840,
+      2160
+    ],
+    "output_size": [
+      1920,
+      1080
+    ],
+    "fps_source": 60.0,
+    "latency_ms_mean": 158.68,
+    "latency_ms_p95": 267.66,
+    "detections_per_frame": {
+      "car": 3.935,
+      "plate": 1.943
+    },
+    "frames_with_detection": {
+      "car": 1.0,
+      "plate": 0.948
+    },
+    "sample_frames": [
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_samples\\frame_00001.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_samples\\frame_00515.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_samples\\frame_01029.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_samples\\frame_01543.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_samples\\frame_02057.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_samples\\frame_02571.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_samples\\frame_03085.jpg",
+      "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_samples\\frame_03600.jpg"
+    ],
+    "wall_fps": 11.98,
+    "gpu_util_mean": 74.3,
+    "pipeline": "nvdec + 2 lane(s) + CUDA graphs + nvenc encoder process",
+    "stage_ms": {
+      "decode_per_frame": 22.13,
+      "encoder_per_frame": 20.01,
+      "wall_per_frame": 83.45
+    },
+    "ocr": {
+      "car_tracks": 74,
+      "tracks_with_reads": 49,
+      "plate_reads": 6698,
+      "plates": 41,
+      "plates_valid_format": 33,
+      "region": "GB",
+      "min_support": 2,
+      "tracks_csv": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_tracks.csv",
+      "plates_csv": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr_plates.csv"
+    }
+  }
+]

@@ -1,0 +1,41 @@
+[11/28/2026-23:33:11] [TRT] [I] Loaded engine size: 61 MiB
+[11/28/2026-23:33:11] [TRT] [I] [MS] Running engine with multi stream info
+[11/28/2026-23:33:11] [TRT] [I] [MS] Number of aux streams is 1
+[11/28/2026-23:33:11] [TRT] [I] [MS] Number of total worker streams is 2
+[11/28/2026-23:33:11] [TRT] [I] [MS] The main stream provided by execute/enqueue calls is the first worker stream
+[11/28/2026-23:33:11] [TRT] [I] [MemUsageChange] TensorRT-managed allocation in IExecutionContext creation: CPU +0, GPU +142, now: CPU 0, GPU 196 (MiB)
+RF-DETR-S TensorRT FP16 -> RF-DETR-S TensorRT FP16: Traffic-Flow-In-SnapYT.App.mp4 -> results\Traffic-Flow-In-SnapYT.App\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16.mp4
+{
+  "model": "RF-DETR-S TensorRT FP16 -> RF-DETR-S TensorRT FP16",
+  "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+  "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16.mp4",
+  "frames": 1800,
+  "input_size": [
+    3840,
+    2160
+  ],
+  "output_size": [
+    1920,
+    1080
+  ],
+  "fps_source": 60.0,
+  "latency_ms_mean": 70.3,
+  "latency_ms_p95": 99.44,
+  "detections_per_frame": {
+    "car": 3.945,
+    "plate": 1.953
+  },
+  "frames_with_detection": {
+    "car": 1.0,
+    "plate": 0.947
+  },
+  "sample_frames": [
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_00001.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_00719.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_01439.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_02159.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_02879.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_2stage_self_rfdetr_small_tensorrt_fp16_samples\\frame_03599.jpg"
+  ]
+}
+Summary: results\Traffic-Flow-In-SnapYT.App\summary.md

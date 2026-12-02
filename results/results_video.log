@@ -1,0 +1,72 @@
+[2026-11-28 21:49:09] [WARNING] rf-detr - Checkpoint has 2 classes but model is configured for 90. Using checkpoint class count (2). Pass num_classes=2 to suppress this warning.
+[2026-11-28 21:49:10] [WARNING] rf-detr - Model is not optimized for inference. Latency may be higher than expected. Create predictor = native_model.inference(...) and use predictor.predict(...). For a checkpoint, first load native_model = RFDETR.from_checkpoint(...).
+YOLO (yolo11s): Traffic-Flow-In-SnapYT.App.mp4 -> results\Traffic-Flow-In-SnapYT.App\Traffic-Flow-In-SnapYT.App_yolo11s.mp4
+{
+  "model": "YOLO (yolo11s)",
+  "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+  "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s.mp4",
+  "frames": 3600,
+  "input_size": [
+    3840,
+    2160
+  ],
+  "output_size": [
+    1920,
+    1080
+  ],
+  "fps_source": 60.0,
+  "latency_ms_mean": 32.29,
+  "latency_ms_p95": 38.11,
+  "detections_per_frame": {
+    "car": 1.758,
+    "plate": 0.615
+  },
+  "frames_with_detection": {
+    "car": 0.998,
+    "plate": 0.509
+  },
+  "sample_frames": [
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_00001.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_00720.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_01440.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_02160.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_02880.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_yolo11s_samples\\frame_03600.jpg"
+  ]
+}
+RF-DETR-S (small): Traffic-Flow-In-SnapYT.App.mp4 -> results\Traffic-Flow-In-SnapYT.App\Traffic-Flow-In-SnapYT.App_rfdetr_small.mp4
+{
+  "model": "RF-DETR-S (small)",
+  "video": "~\\Downloads\\Traffic-Flow-In-SnapYT.App.mp4",
+  "output": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small.mp4",
+  "frames": 3600,
+  "input_size": [
+    3840,
+    2160
+  ],
+  "output_size": [
+    1920,
+    1080
+  ],
+  "fps_source": 60.0,
+  "latency_ms_mean": 57.75,
+  "latency_ms_p95": 68.45,
+  "detections_per_frame": {
+    "car": 3.959,
+    "plate": 0.051
+  },
+  "frames_with_detection": {
+    "car": 1.0,
+    "plate": 0.051
+  },
+  "sample_frames": [
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_00001.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_00720.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_01440.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_02160.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_02880.jpg",
+    "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_rfdetr_small_samples\\frame_03600.jpg"
+  ]
+}
+Summary: results\Traffic-Flow-In-SnapYT.App\summary.md
+exit 0

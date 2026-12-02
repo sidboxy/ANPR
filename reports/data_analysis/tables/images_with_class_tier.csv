@@ -1,0 +1,7 @@
+class,accept,review,reject,total
+car,1244,382,0,1626
+two_wheeler,94,30,0,124
+bus,24,13,0,37
+truck,89,141,0,230
+plate,1275,410,11,1696
+total,2726,976,11,3713

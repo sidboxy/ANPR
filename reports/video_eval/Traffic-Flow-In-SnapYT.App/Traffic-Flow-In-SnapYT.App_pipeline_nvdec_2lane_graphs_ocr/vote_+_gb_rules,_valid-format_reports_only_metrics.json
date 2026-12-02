@@ -1,0 +1,55 @@
+{
+  "region": "GB",
+  "valid_only": true,
+  "vehicles": {
+    "plate": 31,
+    "partial": 5,
+    "unreadable": 24,
+    "no_vehicle": 1
+  },
+  "readable_vehicles": 31,
+  "accuracy": 0.8065,
+  "capture_rate": 1.0,
+  "precision": 0.7576,
+  "mean_cer": 0.0553,
+  "reports": 33,
+  "report_outcomes": {
+    "correct": 25,
+    "wrong_text": 6,
+    "on_partial_vehicle": 2
+  },
+  "per_vehicle_method_accuracy": {
+    "random_single_frame": 0.6129,
+    "most_confident_frame": 0.7419,
+    "vote": 0.8065
+  },
+  "single_frame_exact": 0.6684,
+  "single_frame_by_plate_width": {
+    "0-80px": {
+      "reads": 66,
+      "exact": 0.0
+    },
+    "80-120px": {
+      "reads": 344,
+      "exact": 0.0843
+    },
+    "120-160px": {
+      "reads": 1523,
+      "exact": 0.5627
+    },
+    "160-200px": {
+      "reads": 3169,
+      "exact": 0.7715
+    },
+    "200-maxpx": {
+      "reads": 1134,
+      "exact": 0.7381
+    }
+  },
+  "tracking": {
+    "tracks_mapped": 65,
+    "tracks_per_readable_vehicle": 1.129,
+    "fragmented_vehicles": 4,
+    "id_switch_tracks": []
+  }
+}

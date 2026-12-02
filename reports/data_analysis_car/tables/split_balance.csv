@@ -1,0 +1,5 @@
+class,train,val,test,total
+car,1761,330,368,2459
+plate,1076,210,215,1501
+total,2837,540,583,3960
+images,1076,210,215,1501

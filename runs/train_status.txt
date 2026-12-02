@@ -1,0 +1,2 @@
+YOLO exit 0
+RFDETR exit 0

@@ -1,0 +1,12 @@
+source,old_text,new_text,reason
+carlong,1G49524,,leading 5 cut off at the crop edge (a hidden character makes the crop unreadable)
+carlong,50LD04417,50LD04411,same car; review accepted an OCR misread
+carlong,61F07973,51F07973,same car; partly occluded 5 misread as 6
+carlong,51F222611,51F22261,same car; spurious trailing 1
+carlong,51F5901,51F59011,same car; last character dropped by OCR
+carlong,51F59017,51F59011,same car; final 1 misread as 7
+carlong,60A359811,60A35981,same car; spurious trailing 1
+np1,GJ15D0564,GJ15CD0564,same plate; NP_1 transcription typo (C missing)
+np1,MH01CY6333,MH01CV6333,same car; NP_1 transcriptions disagree (V vs Y)
+np1,MH4705851,MH47Q5851,NP_1 transcription typo found in OCR error analysis; Q clearly visible on all 17 crops
+np1,MHD1CV9311,MH01CV9311,NP_1 transcription typo (letter D in the state-code digits); verified on the image

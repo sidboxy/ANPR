@@ -1,0 +1,7 @@
+suggested_class,test_vehicles,test_frames,val_vehicles,val_frames,train_vehicles,train_frames,total_vehicles,total_frames
+car,26,36,35,48,111,283,172,367
+two_wheeler,2,2,3,3,2,4,7,9
+bus,0,0,1,1,1,1,2,2
+truck,7,8,6,11,13,15,26,34
+none,0,0,0,0,0,0,6,9
+total,35,46,45,63,127,303,213,421

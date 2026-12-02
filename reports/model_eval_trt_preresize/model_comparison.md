@@ -1,0 +1,17 @@
+# Detector comparison (test split)
+
+Test split: `data\processed\np1_car_coco\test` (215 images, 433 boxes). Precision/recall/F1 at confidence 0.5, IoU 0.5. Latency: batch 1, this machine, pre/post-processing included. COCO size APs are -1 where the test set has no objects of that size.
+
+| model | AP50-95 | AP50 | AP75 | plate AP50-95 | car AP50-95 | plate image recall @0.5 | latency ms (mean) | latency ms (p95) |
+|---|---|---|---|---|---|---|---|---|
+| RF-DETR-S (small) | 0.930 | 0.999 | 0.994 | 0.865 | 0.995 | 0.991 | 79.266 | 132.912 |
+| RF-DETR-S TensorRT FP16 | 0.928 | 0.999 | 0.989 | 0.862 | 0.994 | 0.991 | 18.238 | 26.821 |
+
+## Per class
+
+| model | class | AP50-95 | AP50 | AP_small | AP_medium | AP_large | precision | recall | f1 | tp | fp | fn |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| RF-DETR-S (small) | car | 0.995 | 0.999 | -1 | -1 | 0.995 | 0.995 | 0.991 | 0.993 | 216 | 1 | 2 |
+| RF-DETR-S (small) | plate | 0.865 | 1 | 0.873 | 0.856 | 0.888 | 1 | 0.991 | 0.995 | 213 | 0 | 2 |
+| RF-DETR-S TensorRT FP16 | car | 0.994 | 0.999 | -1 | -1 | 0.994 | 0.995 | 0.991 | 0.993 | 216 | 1 | 2 |
+| RF-DETR-S TensorRT FP16 | plate | 0.862 | 1 | 0.864 | 0.854 | 0.888 | 1 | 0.991 | 0.995 | 213 | 0 | 2 |

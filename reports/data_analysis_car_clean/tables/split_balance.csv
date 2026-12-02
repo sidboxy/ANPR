@@ -1,0 +1,5 @@
+class,train,val,test,total
+car,1114,212,218,1544
+plate,1096,210,215,1521
+total,2210,422,433,3065
+images,1096,210,215,1521

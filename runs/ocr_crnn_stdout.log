@@ -1,0 +1,64 @@
+crnn: 6.38 M params | train 3831 {'carlong': 2661, 'np1': 1170} | val 688
+~\venvs\anpr312\Lib\site-packages\torch\optim\lr_scheduler.py:227: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  warnings.warn(
+epoch   1 loss 8.813 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  14s  *best
+epoch   2 loss 3.728 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  8s
+epoch   3 loss 3.142 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  7s
+epoch   4 loss 2.898 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  6s
+epoch   5 loss 2.625 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  6s
+epoch   6 loss 2.400 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  7s
+epoch   7 loss 2.276 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  6s
+epoch   8 loss 2.130 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  6s
+epoch   9 loss 1.983 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  6s
+epoch  10 loss 1.720 carlong   0.0% np1   0.0% macro   0.0% carlong   0.0% np1   0.0%  6s
+epoch  11 loss 1.398 carlong   6.5% np1   0.0% macro   3.3% carlong   7.4% np1   0.0%  6s  *best
+epoch  12 loss 1.097 carlong  26.5% np1   0.0% macro  13.2% carlong  27.2% np1   0.0%  7s  *best
+epoch  13 loss 0.879 carlong  45.3% np1   0.0% macro  22.7% carlong  46.2% np1   0.0%  6s  *best
+epoch  14 loss 0.742 carlong  53.6% np1   0.0% macro  26.8% carlong  53.6% np1   0.0%  6s  *best
+epoch  15 loss 0.654 carlong  53.0% np1   0.1% macro  26.6% carlong  56.7% np1   0.4%  9s
+epoch  16 loss 0.573 carlong  57.1% np1   0.0% macro  28.6% carlong  60.5% np1   0.0%  8s  *best
+epoch  17 loss 0.505 carlong  69.3% np1   1.5% macro  35.4% carlong  71.4% np1   1.7%  7s  *best
+epoch  18 loss 0.465 carlong  65.8% np1   0.6% macro  33.2% carlong  66.7% np1   1.7%  7s
+epoch  19 loss 0.427 carlong  69.9% np1   2.4% macro  36.2% carlong  71.7% np1   2.5%  7s  *best
+epoch  20 loss 0.386 carlong  72.0% np1   1.1% macro  36.6% carlong  76.3% np1   2.5%  7s  *best
+epoch  21 loss 0.349 carlong  69.5% np1   3.0% macro  36.2% carlong  71.0% np1   3.8%  7s
+epoch  22 loss 0.321 carlong  71.2% np1   1.9% macro  36.6% carlong  76.8% np1   2.1%  7s  *best
+epoch  23 loss 0.301 carlong  71.3% np1   5.7% macro  38.5% carlong  74.3% np1   6.2%  7s  *best
+epoch  24 loss 0.280 carlong  63.3% np1   2.8% macro  33.0% carlong  66.3% np1   2.5%  6s
+epoch  25 loss 0.254 carlong  73.1% np1   6.0% macro  39.5% carlong  72.8% np1   6.2%  6s  *best
+epoch  26 loss 0.244 carlong  71.3% np1   6.7% macro  39.0% carlong  72.1% np1   8.8%  7s
+epoch  27 loss 0.229 carlong  73.1% np1   9.1% macro  41.1% carlong  71.0% np1   9.2%  7s  *best
+epoch  28 loss 0.214 carlong  68.9% np1   9.6% macro  39.3% carlong  71.7% np1   9.2%  6s
+epoch  29 loss 0.197 carlong  74.6% np1   9.1% macro  41.9% carlong  71.4% np1   8.3%  7s  *best
+epoch  30 loss 0.188 carlong  75.7% np1  10.0% macro  42.8% carlong  74.6% np1   9.2%  7s  *best
+epoch  31 loss 0.160 carlong  71.6% np1  12.8% macro  42.2% carlong  73.7% np1  12.9%  8s
+epoch  32 loss 0.154 carlong  75.6% np1  13.6% macro  44.6% carlong  74.3% np1  14.2%  8s  *best
+epoch  33 loss 0.145 carlong  75.7% np1  14.5% macro  45.1% carlong  73.7% np1  15.0%  8s  *best
+epoch  34 loss 0.160 carlong  70.7% np1  13.8% macro  42.3% carlong  73.2% np1  11.7%  7s
+epoch  35 loss 0.144 carlong  73.3% np1  14.2% macro  43.7% carlong  71.9% np1  13.3%  7s
+epoch  36 loss 0.126 carlong  75.1% np1  16.8% macro  45.9% carlong  73.0% np1  14.6%  6s  *best
+epoch  37 loss 0.107 carlong  75.5% np1  13.5% macro  44.5% carlong  73.4% np1  12.9%  7s
+epoch  38 loss 0.113 carlong  74.0% np1  18.4% macro  46.2% carlong  71.7% np1  17.1%  6s  *best
+epoch  39 loss 0.117 carlong  76.3% np1  16.4% macro  46.4% carlong  74.8% np1  15.8%  6s  *best
+epoch  40 loss 0.106 carlong  75.1% np1  17.5% macro  46.3% carlong  71.9% np1  15.0%  6s
+epoch  41 loss 0.098 carlong  75.4% np1  18.5% macro  47.0% carlong  73.2% np1  17.1%  6s  *best
+epoch  42 loss 0.100 carlong  75.9% np1  19.0% macro  47.5% carlong  73.7% np1  19.2%  7s  *best
+epoch  43 loss 0.097 carlong  76.3% np1  19.1% macro  47.7% carlong  74.8% np1  17.9%  6s  *best
+epoch  44 loss 0.084 carlong  70.2% np1  17.9% macro  44.1% carlong  71.9% np1  15.8%  6s
+epoch  45 loss 0.082 carlong  75.2% np1  20.9% macro  48.0% carlong  72.8% np1  18.3%  6s  *best
+epoch  46 loss 0.086 carlong  75.4% np1  21.7% macro  48.5% carlong  73.0% np1  20.8%  7s  *best
+epoch  47 loss 0.083 carlong  75.6% np1  23.0% macro  49.3% carlong  73.4% np1  22.1%  7s  *best
+epoch  48 loss 0.077 carlong  75.3% np1  21.3% macro  48.3% carlong  72.8% np1  20.0%  6s
+epoch  49 loss 0.071 carlong  75.3% np1  21.9% macro  48.6% carlong  72.8% np1  20.4%  6s
+epoch  50 loss 0.064 carlong  74.7% np1  22.8% macro  48.8% carlong  72.3% np1  20.4%  6s
+epoch  51 loss 0.071 carlong  75.3% np1  23.3% macro  49.3% carlong  73.0% np1  21.2%  7s  *best
+epoch  52 loss 0.077 carlong  74.4% np1  24.0% macro  49.2% carlong  72.5% np1  22.1%  6s
+epoch  53 loss 0.071 carlong  74.4% np1  22.4% macro  48.4% carlong  72.5% np1  20.8%  6s
+epoch  54 loss 0.064 carlong  74.5% np1  24.0% macro  49.3% carlong  72.8% np1  22.1%  6s
+epoch  55 loss 0.080 carlong  74.9% np1  22.9% macro  48.9% carlong  73.0% np1  21.2%  6s
+epoch  56 loss 0.072 carlong  74.9% np1  23.2% macro  49.0% carlong  73.0% np1  21.7%  6s
+epoch  57 loss 0.068 carlong  74.9% np1  23.5% macro  49.2% carlong  73.0% np1  21.7%  6s
+epoch  58 loss 0.066 carlong  74.9% np1  23.9% macro  49.4% carlong  73.0% np1  21.7%  7s  *best
+epoch  59 loss 0.065 carlong  74.9% np1  23.5% macro  49.2% carlong  73.0% np1  21.7%  8s
+epoch  60 loss 0.074 carlong  74.9% np1  23.3% macro  49.1% carlong  73.0% np1  21.2%  7s
+best val macro plate-averaged exact 49.4% -> runs\ocr\crnn\best.pt

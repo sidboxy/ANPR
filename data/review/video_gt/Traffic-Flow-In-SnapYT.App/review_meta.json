@@ -1,0 +1,5 @@
+{
+  "run": "results\\Traffic-Flow-In-SnapYT.App\\Traffic-Flow-In-SnapYT.App_pipeline_nvdec_2lane_graphs_ocr.jsonl",
+  "video": "data\\raw\\videos\\Traffic-Flow-In-SnapYT.App.mp4",
+  "region": "GB"
+}
